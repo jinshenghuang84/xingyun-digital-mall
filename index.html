@@ -1,43 +1,63 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星云数字商城</title>
-<style>
-:root{--bg:#090d18;--panel:#121a2b;--line:#26334d;--text:#edf3ff;--muted:#9aa9c3;--blue:#557cff;--cyan:#4bd5df}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1b3670 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif}
-header{position:sticky;top:0;background:#0b1222eF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);z-index:3}
-.wrap{max-width:1120px;margin:auto;padding:0 20px}.top{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:800;font-size:20px;letter-spacing:.5px}.brand span{color:var(--cyan)}nav{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-button,input,textarea,select{font:inherit}button{border:0;border-radius:11px;padding:10px 15px;background:var(--blue);color:white;cursor:pointer;font-weight:650}button.ghost{background:#1b2942;border:1px solid #304363}button:disabled{opacity:.5;cursor:not-allowed}
-.hero{padding:55px 0 34px}.heroBox{padding:34px;border:1px solid #2b4678;border-radius:24px;background:linear-gradient(120deg,#152d59,#14203b 60%,#153a4a);box-shadow:0 22px 70px #0005}.eyebrow{color:#8eeaf0;font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.16;margin:12px 0}.hero p{color:#c1cee4;max-width:650px}.pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#21375e;color:#b9d4ff;font-size:12px;margin:4px 5px 0 0}
-.sectionHead{display:flex;justify-content:space-between;align-items:end;margin:28px 0 16px}.sectionHead h2{margin:0;font-size:23px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card,.box{background:linear-gradient(160deg,#151f33,#101827);border:1px solid var(--line);border-radius:17px;padding:19px}.card{display:flex;flex-direction:column;min-height:220px}.icon{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#315ce3,#24aebd);display:grid;place-items:center;font-size:20px;margin-bottom:12px}.card h3{margin:0 0 5px}.card p{color:var(--muted);font-size:13px;flex:1}.price{font-size:22px;font-weight:800;color:#8de7ed}.price small{font-size:12px;color:var(--muted);font-weight:400}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{width:100%;padding:11px 12px;border:1px solid #33415c;border-radius:10px;background:#0b1322;color:white;margin:5px 0 12px}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:#172944;color:#bdd8ff;margin:12px 0;font-size:13px}.order{border-bottom:1px solid var(--line);padding:12px 0}.footer{margin-top:55px;border-top:1px solid var(--line);padding:25px 0;color:#8291aa;font-size:12px}
-@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.heroBox{padding:24px}.top{height:auto;min-height:64px;padding:10px 0}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{padding:0 14px}.hero{padding-top:25px}}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星云数字商城</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#111;background:#f7f8fa}
+header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid #e8eaef;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;z-index:9}
+.logo{font-weight:700;font-size:18px}.logo span{color:#2563eb}button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:#2563eb;color:#fff;font-size:14px}
+.ghost{background:#fff;color:#111;border:1px solid #ddd}.wrap{max-width:1080px;margin:auto;padding:24px 16px 60px}
+.hero{text-align:center;padding:36px 10px 20px}.hero h1{font-size:34px;margin:0 0 8px;letter-spacing:-.5px}.hero p{color:#666;margin:0}
+.cats{display:flex;gap:8px;justify-content:center;margin:20px 0;flex-wrap:wrap}.cats button{background:#fff;color:#333;border:1px solid #e2e5ec}.cats button.on{background:#2563eb;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e8eaef;border-radius:16px;padding:18px;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.icon{height:110px;border-radius:12px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-size:44px}
+.price{color:#2563eb;font-weight:700;font-size:20px}.muted{color:#888;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.box{background:#fff;border-radius:18px;padding:24px;max-width:460px;width:100%;max-height:90vh;overflow:auto}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0 12px;font:inherit}
+label{font-size:13px;color:#555}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
 </style></head><body>
-<header><div class="wrap top"><div class="brand">✦ 星云<span>数字商城</span></div><nav><button class="ghost" onclick="show('shop')">商城</button><button class="ghost" onclick="show('orders')">我的订单</button><button onclick="show('account')">登录 / 注册</button><button class="ghost" onclick="show('admin')">管理入口</button></nav></div></header>
-<main class="wrap">
-<section id="shop">
-<div class="hero"><div class="heroBox"><div class="eyebrow">DIGITAL GOODS · SIMPLE · INSTANT</div><h1>让数字工具，<br>更简单地交付。</h1><p>精选数字模板、AI效率工具与创作资源。商品说明透明，订单可查，交付过程可追踪。</p><span class="pill">数字商品</span><span class="pill">订单可查</span><span class="pill">自动交付架构</span></div></div>
-<div class="sectionHead"><div><h2>精选商品</h2><div class="muted">选择你需要的数字产品</div></div><button class="ghost" onclick="loadProducts()">刷新商品</button></div>
-<div id="products" class="grid"></div>
-<div class="notice">当前是可运行演示版：下单不会真实扣款。正式运营前需完成支付商户审核、隐私政策、售后规则及数字商品授权核验。</div>
-</section>
-<section id="account" class="hidden"><div class="sectionHead"><h2>账户中心</h2><button class="ghost" onclick="show('shop')">返回商城</button></div><div class="two"><div class="box"><h3>登录</h3><input id="lu" class="field" placeholder="用户名"><input id="lp" class="field" type="password" placeholder="密码"><button onclick="login()">登录</button></div><div class="box"><h3>注册账号</h3><input id="ru" class="field" placeholder="3-24位字母、数字或下划线"><input id="rp" class="field" type="password" placeholder="密码至少10位"><button onclick="register()">注册并登录</button></div></div><p id="accountMsg" class="muted"></p></section>
-<section id="orders" class="hidden"><div class="sectionHead"><h2>我的订单</h2><button class="ghost" onclick="loadOrders()">刷新</button></div><div class="box" id="orderList">请先登录查看订单。</div></section>
-<section id="admin" class="hidden"><div class="sectionHead"><h2>管理后台</h2><button class="ghost" onclick="show('shop')">返回商城</button></div><div class="box"><h3>管理员登录</h3><input id="au" class="field" placeholder="管理员账号"><input id="ap" class="field" type="password" placeholder="管理员密码"><button onclick="adminLogin()">进入后台</button></div><div id="adminPanel" class="hidden"><div class="two"><div class="box"><h3>新增商品</h3><input id="pn" class="field" placeholder="商品名称"><input id="pc" class="field" placeholder="分类"><textarea id="pd" class="field" placeholder="商品介绍"></textarea><input id="pp" class="field" type="number" placeholder="售价（元）"><input id="ps" class="field" type="number" placeholder="库存"><button onclick="addProduct()">保存商品</button></div><div class="box"><h3>添加自动交付内容</h3><input id="di" class="field" type="number" placeholder="商品ID"><textarea id="ds" class="field" placeholder="每行一份交付内容；请只放有合法分销权的内容"></textarea><button onclick="addDelivery()">添加交付库存</button><p class="muted">正式环境应加密保存交付内容，并限制管理员访问。</p></div></div><div class="box" style="margin-top:16px"><h3>商品与订单</h3><div id="adminData"></div></div></div></section>
-</main><footer class="footer"><div class="wrap">星云数字商城 · 演示项目。请勿在演示环境输入真实支付信息或敏感资料。</div></footer>
+<header><div class="logo">星云<span>数字商城</span></div><div><button class="ghost" onclick="openQuery()">查订单</button> <button class="ghost" onclick="openAdmin()">管理</button></div></header>
+<div class="wrap"><div class="hero"><h1>数字商品，即买即用</h1><p>免注册 · 下单付款后自动发货 · 凭订单号查询</p></div>
+<div class="cats" id="cats"></div><div class="grid" id="grid"></div>
+<p class="muted" style="text-align:center;margin-top:30px">支付接口待商户资质开通，当前下单为待支付状态，不会伪造付款。</p></div>
+
+<div class="modal" id="buyM"><div class="box"><h3 id="buyTitle"></h3><p class="price" id="buyPrice"></p>
+<label>联系方式（微信/邮箱，接收交付）</label><input id="contact" placeholder="必填">
+<label>查询密码（查订单用）</label><input id="qpass" type="password" placeholder="自设，必填">
+<button style="width:100%" onclick="createOrder()">生成订单</button>
+<p id="orderInfo" class="muted"></p><button class="ghost" style="width:100%" onclick="closeM('buyM')">关闭</button></div></div>
+
+<div class="modal" id="queryM"><div class="box"><h3>查订单</h3><label>订单号</label><input id="qo"><label>查询密码</label><input id="qp" type="password">
+<button style="width:100%" onclick="queryOrder()">查询</button><p id="qInfo"></p><button class="ghost" style="width:100%" onclick="closeM('queryM')">关闭</button></div></div>
+
+<div class="modal" id="adminM"><div class="box" style="max-width:720px"><h3>管理后台</h3><div id="adminBody"></div>
+<button class="ghost" style="width:100%" onclick="closeM('adminM')">关闭</button></div></div>
+
 <script>
-let products=[];
-async function api(url,opts={}){const r=await fetch(url,{headers:{"Content-Type":"application/json"},...opts});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"请求失败");return d}
-function show(id){["shop","account","orders","admin"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));if(id==="orders")loadOrders()}
-function money(n){return "¥"+(n/100).toFixed(2)}
-async function loadProducts(){try{products=await api("/api/products");document.getElementById("products").innerHTML=products.map(p=>`<article class="card"><div class="icon">✧</div><div class="muted">${esc(p.category)}</div><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="row"><div class="price">${money(p.priceCents)} <small>库存 ${p.stock}</small></div><button ${p.stock<1?"disabled":""} onclick="buy(${p.id})">立即购买</button></div></article>`).join("")||"<p>暂无商品</p>"}catch(e){alert(e.message)}}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function buy(id){try{const o=await api("/api/orders",{method:"POST",body:JSON.stringify({productId:id})});alert(`订单 #${o.orderId} 已创建。当前为演示支付，不会扣款。`);if(confirm("是否模拟支付成功并查看自动交付效果？（仅本地演示）")){const d=await api("/api/demo/confirm-payment",{method:"POST",body:JSON.stringify({orderId:o.orderId})});alert("演示交付内容：\\n"+d.delivery)}show("orders")}catch(e){alert(e.message);show("account")}}
-async function login(){try{const d=await api("/api/login",{method:"POST",body:JSON.stringify({username:val("lu"),password:val("lp")})});msg("登录成功："+d.username);show("shop")}catch(e){msg(e.message)}}
-async function register(){try{const d=await api("/api/register",{method:"POST",body:JSON.stringify({username:val("ru"),password:val("rp")})});msg("注册成功："+d.username);show("shop")}catch(e){msg(e.message)}}
-function val(id){return document.getElementById(id).value}function msg(t){document.getElementById("accountMsg").textContent=t}
-async function loadOrders(){try{const a=await api("/api/orders");document.getElementById("orderList").innerHTML=a.map(o=>`<div class="order"><b>#${o.id} · ${esc(o.name)}</b><div class="muted">${money(o.amount_cents)} · ${esc(o.status)} · ${esc(o.created_at)}</div>${o.delivery_text?`<p>交付内容：<code>${esc(o.delivery_text)}</code></p>`:""}</div>`).join("")||"暂无订单"}catch(e){document.getElementById("orderList").textContent=e.message}}
-async function adminLogin(){try{await api("/api/admin/login",{method:"POST",body:JSON.stringify({username:val("au"),password:val("ap")})});document.getElementById("adminPanel").classList.remove("hidden");await loadAdmin()}catch(e){alert(e.message)}}
-async function addProduct(){try{await api("/api/admin/products",{method:"POST",body:JSON.stringify({name:val("pn"),category:val("pc"),description:val("pd"),priceCents:Math.round(Number(val("pp"))*100),stock:Number(val("ps"))})});alert("已添加");await loadAdmin();await loadProducts()}catch(e){alert(e.message)}}
-async function addDelivery(){try{await api("/api/admin/deliveries",{method:"POST",body:JSON.stringify({productId:Number(val("di")),secret:val("ds")})});alert("交付内容已添加")}catch(e){alert(e.message)}}
-async function loadAdmin(){try{const [p,o]=await Promise.all([api("/api/admin/products"),api("/api/admin/orders")]);document.getElementById("adminData").innerHTML="<h4>商品</h4>"+p.map(x=>`<p>#${x.id} ${esc(x.name)} · ${money(x.priceCents)} · 库存${x.stock}</p>`).join("")+"<h4>最近订单</h4>"+o.map(x=>`<p>#${x.id} ${esc(x.username)} · ${esc(x.name)} · ${esc(x.status)} · ${money(x.amount_cents)}</p>`).join("")}catch(e){alert(e.message)}}
-loadProducts();
+let products=JSON.parse(localStorage.getItem('xy_products')||'null')||[
+{id:1,name:'AI提示词工具包',cat:'AI工具',price:9.9,stock:99,icon:'🤖',desc:'常用场景提示词合集，付款后自动交付。',hot:1,delivery:''},
+{id:2,name:'Excel效率模板包',cat:'办公',price:12.9,stock:99,icon:'📊',desc:'报表与台账模板，付款后自动交付。',hot:1,delivery:''},
+{id:3,name:'短视频脚本包',cat:'内容',price:15.9,stock:99,icon:'🎬',desc:'选题与脚本模板，付款后自动交付。',hot:0,delivery:''}];
+let orders=JSON.parse(localStorage.getItem('xy_orders')||'[]'),cur=null,cat='全部';
+const save=()=>{localStorage.setItem('xy_products',JSON.stringify(products));localStorage.setItem('xy_orders',JSON.stringify(orders))};
+function render(){let cs=['全部',...new Set(products.map(p=>p.cat))];
+cats.innerHTML=cs.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');
+grid.innerHTML=products.filter(p=>cat=='全部'||p.cat==cat).map(p=>`<div class="card"><div class="icon">${p.icon}</div><h3>${p.name} ${p.hot?'🔥':''}</h3><p class="muted">${p.desc}</p><p class="muted">库存 ${p.stock}</p><div style="display:flex;justify-content:space-between;align-items:center"><span class="price">¥${p.price}</span><button onclick="buy(${p.id})">立即购买</button></div></div>`).join('')}
+function buy(id){cur=products.find(p=>p.id==id);buyTitle.textContent=cur.name;buyPrice.textContent='¥'+cur.price;orderInfo.textContent='';buyM.style.display='flex'}
+function closeM(id){document.getElementById(id).style.display='none'}
+function createOrder(){if(!contact.value||!qpass.value)return alert('请填联系方式和查询密码');
+let o={no:'XY'+Date.now(),pid:cur.id,name:cur.name,price:cur.price,contact:contact.value,qpass:qpass.value,status:'待支付',delivery:''};
+orders.push(o);save();orderInfo.innerHTML=`订单号 <b>${o.no}</b> 已生成，状态：待支付。<br>微信/支付宝商户接口开通后在此付款，服务端验签成功自动发货。`}
+function openQuery(){queryM.style.display='flex'}
+function queryOrder(){let o=orders.find(x=>x.no==qo.value.trim()&&x.qpass==qp.value);
+qInfo.innerHTML=o?`${o.name} ¥${o.price}<br>状态：${o.status}${o.delivery?'<br>交付：'+o.delivery:''}`:'订单不存在或密码错误'}
+function openAdmin(){adminM.style.display='flex';let pw=localStorage.getItem('xy_admin');
+if(!pw){adminBody.innerHTML=`<label>首次设置管理员密码</label><input id="apw" type="password"><button onclick="localStorage.setItem('xy_admin',apw.value);openAdmin()">设置</button>`;return}
+if(sessionStorage.getItem('xy_ok')!=1){adminBody.innerHTML=`<label>管理员密码</label><input id="apw" type="password"><button onclick="if(apw.value==localStorage.getItem('xy_admin')){sessionStorage.setItem('xy_ok',1);openAdmin()}else alert('密码错误')">登录</button>`;return}
+adminBody.innerHTML=`<h4>商品</h4>`+products.map((p,i)=>`<div style="border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0">
+<input value="${p.name}" onchange="products[${i}].name=this.value;save();render()">
+<div style="display:flex;gap:8px"><input type="number" step="0.1" value="${p.price}" onchange="products[${i}].price=+this.value;save();render()"><input type="number" value="${p.stock}" onchange="products[${i}].stock=+this.value;save();render()"></div>
+<textarea placeholder="交付内容/卡密（付款验签后自动发）" onchange="products[${i}].delivery=this.value;save()">${p.delivery||''}</textarea>
+<button class="ghost" onclick="products.splice(${i},1);save();render();openAdmin()">删除</button></div>`).join('')+
+`<button onclick="products.push({id:Date.now(),name:'新商品',cat:'AI工具',price:9.9,stock:10,icon:'✨',desc:'介绍',hot:0,delivery:''});save();render();openAdmin()">添加商品</button>
+<h4>订单</h4><table><tr><th>订单号</th><th>商品</th><th>金额</th><th>状态</th></tr>${orders.map(o=>`<tr><td>${o.no}</td><td>${o.name}</td><td>¥${o.price}</td><td>${o.status}</td></tr>`).join('')}</table>`}
+render();save();
 </script></body></html>
