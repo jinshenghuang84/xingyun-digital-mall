@@ -16,7 +16,7 @@ label{font-size:13px;color:#555}table{width:100%;border-collapse:collapse;font-s
 </style></head><body>
 <header><div class="logo">小弟<span>数字商城</span></div><div><button class="ghost" onclick="openQuery()">查订单</button> <button class="ghost" onclick="openAdmin()">管理</button></div></header>
 <div class="wrap"><div class="hero"><h1>数字商品，即买即用</h1><p>免注册 · 加微信咨询下单 · 付款后发货</p></div>
-<div class="cats" id="cats"></div><div class="grid" id="grid"></div>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><input id="kw" placeholder="搜索商品" style="max-width:260px" oninput="render()"><select id="sort" style="max-width:160px" onchange="render()"><option value="">默认排序</option><option value="low">价格低到高</option><option value="high">价格高到低</option></select><button class="ghost" onclick="showCart()">购物车 <span id="cartN">0</span></button></div><div class="cats" id="cats"></div><div class="grid" id="grid"></div>
 <p class="muted" style="text-align:center;margin-top:30px">加微信咨询下单，确认商品后付款发货。</p></div>
 
 <div class="modal" id="buyM"><div class="box"><h3 id="buyTitle"></h3><p class="price" id="buyPrice"></p>
@@ -40,7 +40,7 @@ let orders=JSON.parse(localStorage.getItem('xy_orders')||'[]'),cur=null,cat='全
 const save=()=>{localStorage.setItem('xy_products',JSON.stringify(products));localStorage.setItem('xy_orders',JSON.stringify(orders))};
 function render(){let cs=['全部',...new Set(products.map(p=>p.cat))];
 cats.innerHTML=cs.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');
-grid.innerHTML=products.filter(p=>cat=='全部'||p.cat==cat).map(p=>`<div class="card"><div class="icon">${p.icon}</div><h3>${p.name} ${p.hot?'🔥':''}</h3><p class="muted">${p.desc}</p><p class="muted">库存 ${p.stock}</p><div style="display:flex;justify-content:space-between;align-items:center"><span class="price">¥${p.price}</span><button onclick="buy(${p.id})">微信咨询购买</button></div></div>`).join('')}
+let list=products.filter(p=>(cat=='全部'||p.cat==cat)&&p.name.includes(kw.value));if(sort.value=='low')list.sort((a,b)=>a.price-b.price);if(sort.value=='high')list.sort((a,b)=>b.price-a.price);grid.innerHTML=list.map(p=>`<div class="card"><div class="icon">${p.icon}</div><h3>${p.name} ${p.hot?'🔥':''}</h3><p class="muted">${p.desc}</p><p class="muted">库存 ${p.stock}</p><div style="display:flex;justify-content:space-between;align-items:center"><span class="price">¥${p.price}</span><span><button class="ghost" onclick="addCart(${p.id})">加购物车</button> <button onclick="buy(${p.id})">微信咨询购买</button></span></div></div>`).join('')}
 function buy(id){cur=products.find(p=>p.id==id);buyTitle.textContent=cur.name;buyPrice.textContent='¥'+cur.price;orderInfo.textContent='';buyM.style.display='flex'}
 function closeM(id){document.getElementById(id).style.display='none'}
 function createOrder(){if(!contact.value||!qpass.value)return alert('请填联系方式和查询密码');
@@ -62,5 +62,8 @@ adminBody.innerHTML=`<h4>商品</h4>`+products.map((p,i)=>`<div style="border:1p
 <button class="ghost" onclick="products.splice(${i},1);save();render();openAdmin()">删除</button></div>`).join('')+
 `<button onclick="products.push({id:Date.now(),name:'新商品',cat:'AI工具',price:9.9,stock:10,icon:'✨',desc:'介绍',hot:0,delivery:''});save();render();openAdmin()">添加商品</button>
 <h4>订单</h4><table><tr><th>订单号</th><th>商品</th><th>金额</th><th>状态</th></tr>${orders.map(o=>`<tr><td>${o.no}</td><td>${o.name}</td><td>¥${o.price}</td><td><select onchange="orders[${orders.indexOf(o)}].status=this.value;save()"><option ${o.status=='待支付'?'selected':''}>待支付</option><option ${o.status=='已支付'?'selected':''}>已支付</option><option ${o.status=='已发货'?'selected':''}>已发货</option><option ${o.status=='已退款'?'selected':''}>已退款</option></select></td></tr>`).join('')}</table>`}
-render();save();
+let cart=JSON.parse(localStorage.getItem('xy_cart')||'[]');
+function addCart(id){cart.push(id);localStorage.setItem('xy_cart',JSON.stringify(cart));cartN.textContent=cart.length;alert('已加入购物车')}
+function showCart(){alert(cart.length?cart.map(id=>products.find(p=>p.id==id)?.name).join('\n'):'购物车为空')}
+cartN.textContent=cart.length;render();save();
 </script></body></html>
